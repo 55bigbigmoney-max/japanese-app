@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日语入门 — 从零开始学日语</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='10' fill='%23c8463a'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23fff5e9' font-family='serif' font-weight='900'%3E日%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect width='180' height='180' fill='%23c8463a'/%3E%3Ctext x='90' y='128' font-size='110' text-anchor='middle' fill='%23fff5e9' font-family='serif' font-weight='900'%3E日%3C/text%3E%3C/svg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="日语">
+<meta name="theme-color" content="#c8463a">
+<style>
+  :root{
+    --paper:#f3ebdd;
+    --paper-deep:#e9dec9;
+    --ink:#26211c;
+    --ink-soft:#574e44;
+    --vermillion:#c8463a;
+    --vermillion-deep:#a8392f;
+    --gold:#b08d4c;
+    --jade:#4e7d6e;
+    --line:rgba(38,33,28,.14);
+    --card:#fbf6ec;
+    --shadow:rgba(38,33,28,.16);
+    --font-sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --font-serif:"Hiragino Mincho ProN","Yu Mincho","Songti SC","SimSun","Noto Serif CJK SC",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:var(--font-sans);
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 18% 12%, rgba(200,70,58,.06), transparent 42%),
+      radial-gradient(circle at 84% 88%, rgba(78,125,110,.06), transparent 45%),
+      var(--paper);
+    background-attachment:fixed;
+    line-height:1.7;
+    min-height:100vh;
+    position:relative;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 120px;position:relative;z-index:1;}
+
+  /* Header */
+  header{padding:34px 0 18px;text-align:center;}
+  .seal{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:58px;height:58px;border-radius:10px;
+    background:var(--vermillion);color:#fff5e9;
+    font-family:var(--font-serif);font-weight:900;font-size:30px;
+    box-shadow:0 6px 18px rgba(168,57,47,.35);
+    transform:rotate(-3deg);margin-bottom:14px;
+  }
+  h1{font-family:var(--font-serif);font-weight:700;font-size:26px;letter-spacing:.04em;}
+  .sub{color:var(--ink-soft);font-size:13px;margin-top:4px;letter-spacing:.08em;}
+
+  /* Level selector */
+  .levelbar{margin:14px 0 2px;}
+  .levels{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;justify-content:center;}
+  .levels::-webkit-scrollbar{display:none;}
+  .lv{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:18px;
+    padding:7px 15px;font-size:13px;font-weight:700;color:var(--ink-soft);cursor:pointer;
+    font-family:inherit;transition:.2s;white-space:nowrap;}
+  .lv.active{background:var(--vermillion);color:#fff;border-color:var(--vermillion);
+    box-shadow:0 4px 12px rgba(168,57,47,.28);}
+  .lv-hint{font-size:11.5px;color:var(--ink-soft);margin-top:8px;text-align:center;letter-spacing:.02em;}
+
+  /* Tabs */
+  nav{
+    position:sticky;top:0;z-index:20;margin:18px -18px 26px;padding:10px 14px;
+    background:rgba(243,235,221,.86);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;border:none;background:transparent;cursor:pointer;
+    font-family:var(--font-sans);font-weight:700;font-size:14px;
+    color:var(--ink-soft);padding:8px 14px;border-radius:20px;transition:.25s;white-space:nowrap;
+  }
+  .tab .cn{font-family:var(--font-serif);margin-right:5px;color:var(--vermillion);}
+  .tab.active{background:var(--ink);color:var(--paper);}
+  .tab.active .cn{color:var(--gold);}
+
+  section{display:none;animation:fade .4s ease;}
+  section.show{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .lead{font-size:14px;color:var(--ink-soft);margin-bottom:20px;border-left:3px solid var(--vermillion);padding-left:12px;}
+  h2{font-family:var(--font-serif);font-size:19px;margin:30px 0 14px;display:flex;align-items:center;gap:8px;}
+
+  /* Speak button */
+  .spk{
+    border:1px solid var(--line);background:var(--card);cursor:pointer;
+    width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    color:var(--vermillion);transition:.2s;flex:0 0 auto;
+  }
+  .spk:hover{background:var(--vermillion);color:#fff;transform:scale(1.06);}
+  .spk:active{transform:scale(.92);}
+  .spk svg{width:18px;height:18px;}
+
+  /* Home */
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;}
+  .menu button{
+    text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;
+    padding:18px 16px;cursor:pointer;transition:.2s;font-family:inherit;color:var(--ink);
+    box-shadow:0 2px 0 var(--line);
+  }
+  .menu button:hover{transform:translateY(-3px);box-shadow:0 8px 20px var(--shadow);}
+  .menu .big{font-family:var(--font-serif);font-size:30px;font-weight:700;color:var(--vermillion);display:block;}
+  .menu .ttl{font-weight:700;font-size:15px;margin-top:6px;}
+  .menu .dsc{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .tip{margin-top:24px;background:var(--paper-deep);border-radius:14px;padding:16px 18px;font-size:13px;color:var(--ink-soft);}
+  .tip b{color:var(--ink);}
+
+  /* Setting toggle */
+  .setting{display:flex;align-items:center;gap:14px;background:var(--paper-deep);border-radius:14px;padding:12px 16px;margin-bottom:18px;}
+  .set-lbl{flex:1;font-size:14px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;}
+  .set-lbl small{font-weight:400;font-size:11.5px;color:var(--ink-soft);margin-top:2px;line-height:1.4;}
+  .toggle{flex-shrink:0;width:50px;height:28px;border-radius:999px;border:none;background:#cabfa8;cursor:pointer;position:relative;transition:.25s;padding:0;}
+  .toggle.on{background:var(--jade);}
+  .toggle .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 1px 3px rgba(0,0,0,.3);}
+  .toggle.on .knob{left:25px;}
+
+  /* Dashboard */
+  .dash{margin-bottom:22px;}
+  .streak{
+    background:linear-gradient(135deg,var(--vermillion),var(--vermillion-deep));
+    color:#fff5e9;border-radius:18px;padding:18px 20px;
+    display:flex;align-items:center;gap:16px;
+    box-shadow:0 8px 22px rgba(168,57,47,.32);
+  }
+  .streak .flame{font-size:40px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2));}
+  .streak .sk-n{font-family:var(--font-serif);font-size:38px;font-weight:900;line-height:1;}
+  .streak .sk-n small{font-size:16px;font-weight:700;margin-left:3px;}
+  .streak .sk-lbl{font-size:13px;opacity:.92;margin-top:2px;}
+  .streak .sk-side{margin-left:auto;text-align:right;font-size:12px;opacity:.92;line-height:1.5;}
+  .streak .sk-today{display:inline-block;margin-top:4px;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px;font-weight:700;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:0 2px 0 var(--line);}
+  .stat .st-lbl{font-size:12px;color:var(--ink-soft);}
+  .stat .st-val{font-family:var(--font-serif);font-size:22px;font-weight:700;color:var(--ink);margin-top:2px;}
+  .stat .st-val small{font-size:13px;color:var(--ink-soft);font-weight:400;}
+  .pbar{height:8px;background:var(--paper-deep);border-radius:999px;overflow:hidden;margin-top:8px;}
+  .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--jade),#6fa392);border-radius:999px;transition:width .5s ease;}
+  .badges{margin-top:14px;}
+  .badges .bg-ttl{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .badge{
+    display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px;font-size:12px;color:var(--ink-soft);
+    opacity:.45;filter:grayscale(1);transition:.3s;
+  }
+  .badge.on{opacity:1;filter:none;color:var(--ink);border-color:var(--gold);box-shadow:0 2px 8px rgba(176,141,76,.25);}
+  .badge .b-ico{font-size:16px;}
+
+  /* Gojuon */
+  .kana-switch{display:flex;gap:8px;margin-bottom:16px;}
+  .kana-switch button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-family:inherit;font-weight:700;font-size:15px;color:var(--ink-soft);cursor:pointer;transition:.2s;}
+  .kana-switch button.active{background:var(--vermillion);color:#fff;border-color:var(--vermillion);}
+  .kana-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:8px;}
+  .kana-cell{aspect-ratio:1;border:1px solid var(--line);background:var(--card);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:.15s;box-shadow:0 2px 0 var(--line);}
+  .kana-cell:hover{border-color:var(--vermillion);transform:translateY(-2px);}
+  .kana-cell:active{transform:scale(.94);}
+  .kana-cell.blank{visibility:hidden;}
+  .kana-cell .kc{font-family:var(--font-serif);font-size:28px;font-weight:700;line-height:1;color:var(--ink);}
+  .kana-cell .kr{font-size:11px;color:var(--vermillion);margin-top:3px;letter-spacing:.04em;}
+  .kana-sub{font-size:13px;font-weight:700;color:var(--ink-soft);margin:18px 0 10px;}
+
+  /* Vocab */
+  .cats{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px;}
+  .cat{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:6px 13px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink-soft);transition:.2s;font-family:inherit;}
+  .cat.active{background:var(--jade);color:#fff;border-color:var(--jade);}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .flip{perspective:900px;height:178px;cursor:pointer;}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;}
+  .flip.flipped .flip-in{transform:rotateY(180deg);}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;box-shadow:0 2px 0 var(--line);}
+  .front{background:var(--card);}
+  .front .ch{font-family:var(--font-serif);font-size:34px;font-weight:700;line-height:1.1;text-align:center;}
+  .front .pin{font-size:14px;color:var(--vermillion);font-weight:700;margin-top:8px;}
+  .front .roma{font-size:11px;color:var(--ink-soft);margin-top:2px;letter-spacing:.05em;}
+  .front .hint{position:absolute;bottom:8px;font-size:10px;color:var(--ink-soft);letter-spacing:.1em;}
+  .back{background:var(--ink);color:var(--paper);transform:rotateY(180deg);text-align:center;}
+  .back .jp{font-size:19px;font-weight:700;}
+  .back .pin2{font-size:13px;color:var(--gold);margin-top:6px;}
+  .back .roma{font-size:11px;color:rgba(255,245,233,.6);margin-top:2px;letter-spacing:.05em;}
+  .back .spk{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:var(--paper);}
+  .back .spk:hover{background:var(--vermillion);}
+  .back .ex{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.18);width:100%;}
+  .back .ex-ch{font-family:var(--font-serif);font-size:15px;line-height:1.35;cursor:pointer;}
+  .back .ex-ch:active{opacity:.6;}
+  .back .ex-pin{font-size:11px;color:var(--gold);margin-top:3px;}
+  .back .ex-jp{font-size:11px;color:rgba(255,255,255,.78);margin-top:2px;}
+  .fav{position:absolute;top:7px;right:9px;border:none;background:transparent;cursor:pointer;
+    font-size:19px;line-height:1;color:rgba(38,33,28,.22);padding:2px;z-index:2;transition:.15s;}
+  .fav.on{color:var(--gold);transform:scale(1.12);}
+  .fav:active{transform:scale(.82);}
+  .empty{grid-column:1/-1;background:var(--paper-deep);border-radius:14px;padding:24px 18px;
+    font-size:13px;color:var(--ink-soft);text-align:center;line-height:1.8;}
+
+  /* Phrases */
+  .ph{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 0 var(--line);}
+  .ph-body{flex:1;min-width:0;}
+  .ph-ch{font-family:var(--font-serif);font-size:21px;font-weight:600;}
+  .ph-pin{font-size:13px;color:var(--vermillion);}
+  .ph-jp{font-size:13px;color:var(--ink-soft);margin-top:2px;}
+
+  /* Quiz */
+  .qmenu{display:grid;gap:12px;margin-top:8px;}
+  .qmode{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;font-family:inherit;cursor:pointer;color:var(--ink);box-shadow:0 2px 0 var(--line);transition:.16s;}
+  .qmode:hover{border-color:var(--vermillion);transform:translateY(-1px);}
+  .qmode:disabled{opacity:.45;cursor:default;transform:none;}
+  .qmode .qm-ico{font-size:26px;line-height:1;width:34px;text-align:center;flex:none;}
+  .qmode .qm-txt{flex:1;min-width:0;}
+  .qmode .qm-ttl{font-weight:700;font-size:16px;}
+  .qmode .qm-sub{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .quiz-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px;box-shadow:0 2px 0 var(--line);text-align:center;}
+  .q-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);margin-bottom:18px;font-weight:700;letter-spacing:.05em;}
+  .q-prompt{font-size:14px;color:var(--ink-soft);margin-bottom:6px;}
+  .q-main{font-size:30px;font-weight:700;margin-bottom:6px;}
+  .q-main.cn{font-family:var(--font-serif);}
+  .q-opts{display:grid;gap:10px;margin-top:22px;}
+  .q-opts.cn .opt{font-family:var(--font-serif);font-size:22px;}
+  .q-main.q-jp{font-family:var(--font-serif);font-size:24px;color:var(--vermillion-deep);}
+  .q-listen{margin:10px 0 4px;}
+  .q-play{display:inline-flex;align-items:center;gap:8px;background:var(--vermillion);color:#fff5e9;border:none;border-radius:999px;padding:14px 26px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 16px rgba(168,57,47,.3);}
+  .q-play svg{width:24px;height:24px;}
+  .opt{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:14px;font-size:17px;cursor:pointer;font-family:inherit;transition:.18s;color:var(--ink);}
+  .opt .ocn{font-family:var(--font-serif);}
+  .opt:hover{border-color:var(--vermillion);}
+  .opt.correct{background:var(--jade);color:#fff;border-color:var(--jade);}
+  .opt.wrong{background:var(--vermillion);color:#fff;border-color:var(--vermillion);}
+  .opt:disabled{cursor:default;}
+  .q-next{margin-top:18px;border:none;background:var(--ink);color:var(--paper);border-radius:24px;padding:12px 28px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;display:none;}
+  .q-next.show{display:inline-block;}
+  .q-target{min-height:54px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;padding:12px;border:2px dashed var(--line);border-radius:14px;background:var(--paper-deep);transition:.2s;}
+  .q-target.ok{border-style:solid;border-color:var(--jade);background:rgba(58,125,68,.08);}
+  .q-target.ng{border-style:solid;border-color:var(--vermillion);background:rgba(168,57,47,.07);}
+  .q-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:48px;}
+  .q-target.cn .tok,.q-bank.cn .tok{font-family:var(--font-serif);}
+  .tok{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 16px;font-size:18px;cursor:pointer;font-family:inherit;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.06);transition:.15s;}
+  .tok:hover{border-color:var(--vermillion);}
+  .tok:active{transform:scale(.95);}
+  .q-actions{margin-top:16px;}
+  .q-check{border:none;background:var(--vermillion);color:#fff5e9;border-radius:24px;padding:12px 30px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;}
+  .q-check:disabled{background:var(--line);color:var(--ink-soft);cursor:default;}
+  .q-answer{display:none;margin-top:16px;font-size:14px;line-height:1.7;color:var(--ink);}
+  .q-answer.show{display:block;}
+  .q-answer .cn{font-family:var(--font-serif);font-size:18px;}
+  .ok-t{color:var(--jade);}
+  .ng-t{color:var(--vermillion);}
+  .bar{height:6px;background:var(--paper-deep);border-radius:4px;overflow:hidden;margin-bottom:18px;}
+  .bar i{display:block;height:100%;background:var(--vermillion);transition:width .4s;}
+  .result{text-align:center;}
+  .result .score{font-family:var(--font-serif);font-size:54px;font-weight:900;color:var(--vermillion);}
+  .result .msg{font-size:15px;margin:8px 0 20px;}
+  .exam-grade{font-family:var(--font-sans);font-weight:700;font-size:15px;color:var(--ink-soft);margin-bottom:4px;}
+  .exam-pct{font-size:15px;color:var(--ink-soft);margin-top:2px;}
+  .exam-judge{display:inline-block;margin:14px 0 4px;padding:8px 24px;border-radius:999px;font-weight:800;font-size:22px;letter-spacing:.05em;}
+  .exam-judge.pass{background:var(--jade);color:#fff;}
+  .exam-judge.near{background:#d98a2b;color:#fff;}
+  .exam-judge.fail{background:var(--vermillion);color:#fff;}
+  .exam-best{margin-top:14px;text-align:center;font-size:13px;color:var(--ink-soft);}
+  .exam-best b{color:var(--vermillion);font-size:16px;}
+
+  footer{text-align:center;font-size:11px;color:var(--ink-soft);padding-top:24px;letter-spacing:.08em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="seal">日</div>
+    <h1>日语入门</h1>
+    <div class="sub">五十音 · 单词 · 短语 · 测验</div>
+  </header>
+
+  <div class="levelbar">
+    <div class="levels" id="levels">
+      <button class="lv" data-lv="入门">入门</button>
+      <button class="lv" data-lv="初级">初级</button>
+      <button class="lv" data-lv="中级">中级</button>
+      <button class="lv" data-lv="上级">上级</button>
+      <button class="lv" data-lv="超上级">超上级</button>
+    </div>
+    <div class="lv-hint" id="lv-hint"></div>
+  </div>
+
+  <nav id="nav">
+    <button class="tab active" data-sec="home"><span class="cn">家</span>首页</button>
+    <button class="tab" data-sec="gojuon"><span class="cn">假</span>五十音</button>
+    <button class="tab" data-sec="vocab"><span class="cn">词</span>单词</button>
+    <button class="tab" data-sec="phrase"><span class="cn">话</span>短语</button>
+    <button class="tab" data-sec="scene"><span class="cn">境</span>场景</button>
+    <button class="tab" data-sec="quiz"><span class="cn">考</span>测验</button>
+    <button class="tab" data-sec="exam"><span class="cn">检</span>模拟考试</button>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="show">
+    <div class="dash" id="dash">
+      <div class="streak">
+        <span class="flame">🔥</span>
+        <div>
+          <div class="sk-n"><span id="sk-num">0</span><small>天连续</small></div>
+          <div class="sk-lbl">坚持每天学习，刷新纪录吧</div>
+        </div>
+        <div class="sk-side">
+          最高 <b id="sk-best">0</b> 天<br>
+          <span class="sk-today" id="sk-today">今天还没学</span>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="st-lbl">已学单词</div>
+          <div class="st-val"><span id="st-learned">0</span> <small>/ <span id="st-total">0</span></small></div>
+          <div class="pbar"><i id="st-bar" style="width:0%"></i></div>
+        </div>
+        <div class="stat">
+          <div class="st-lbl">测验最高分</div>
+          <div class="st-val"><span id="st-qbest">0</span> <small>/ 10</small></div>
+          <div class="st-lbl" style="margin-top:6px">挑战 <span id="st-qcount">0</span> 次 · 学习 <span id="st-days">0</span> 天</div>
+        </div>
+        <div class="stat" style="grid-column:1/-1">
+          <div class="st-lbl">模拟考试 最高</div>
+          <div class="st-val"><span id="st-ebest">—</span> <small id="st-elv" style="font-weight:400">尚未应试</small></div>
+        </div>
+      </div>
+      <div class="badges">
+        <div class="bg-ttl">获得的徽章</div>
+        <div class="badge-row" id="badge-row"></div>
+      </div>
+    </div>
+    <div class="setting">
+      <span class="set-lbl">🔇 静音模式<small>关闭自动发音。🔊按钮仍可手动使用。测验将排除听力题型。</small></span>
+      <button class="toggle" id="silent-toggle" role="switch" aria-label="静音模式"><span class="knob"></span></button>
+    </div>
+    <p class="lead">欢迎开始学习日语。先从五十音和基础单词入手，点击各卡片的 🔊 即可听到日语发音。</p>
+    <div class="menu">
+      <button onclick="go('gojuon')"><span class="big">假名</span><span class="ttl">学习五十音</span><span class="dsc">平假名・片假名</span></button>
+      <button onclick="go('vocab')"><span class="big">单词</span><span class="ttl">单词卡</span><span class="dsc">翻卡记忆</span></button>
+      <button onclick="go('phrase')"><span class="big">短语</span><span class="ttl">短语集</span><span class="dsc">拿来就能用</span></button>
+      <button onclick="go('scene')"><span class="big">场景</span><span class="ttl">场景会话</span><span class="dsc">旅行・生活</span></button>
+      <button onclick="go('quiz')"><span class="big">测验</span><span class="ttl">测验</span><span class="dsc">选择题确认</span></button>
+      <button onclick="go('exam')"><span class="big">模拟</span><span class="ttl">模拟考试</span><span class="dsc">附合格预测</span></button>
+    </div>
+    <div class="tip">
+      <b>五十音是什么？</b><br>
+      日语用假名（平假名・片假名）来表示发音。先在「五十音」标签里用耳朵记住它们，是最推荐的第一步。
+    </div>
+    <div class="tip" id="audio-note" style="display:none;">
+      <b>关于发音：</b> 如果您的设备・浏览器没有安装日语语音，朗读可能无法工作。可在手机设置中添加日语(日本語)语音来改善。
+    </div>
+  </section>
+
+  <!-- GOJUON -->
+  <section id="gojuon">
+    <p class="lead">日语的假名分平假名和片假名两套。点击 🔊（每个格子）听发音，先用耳朵记住五十音吧。</p>
+    <div class="kana-switch" id="kana-switch">
+      <button class="active" data-k="hira">平假名 ひらがな</button>
+      <button data-k="kata">片假名 カタカナ</button>
+    </div>
+    <div id="kana-area"></div>
+  </section>
+
+  <!-- VOCAB -->
+  <section id="vocab">
+    <p class="lead">点击卡片显示意思，🔊 确认发音。选择分类来练习吧。</p>
+    <div class="cats" id="cats"></div>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <!-- PHRASE -->
+  <section id="phrase">
+    <p class="lead">日常会话中实用的基本短语。点 🔊 大声跟读练习吧。</p>
+    <div id="phrase-list"></div>
+  </section>
+
+  <!-- SCENE -->
+  <section id="scene">
+    <p class="lead">机场・酒店・餐厅等，按场景即学即用的会话表达。🔊 可确认发音。</p>
+    <div class="cats" id="scene-cats"></div>
+    <div id="scene-list"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <p class="lead">选择题型开始测验，每种 10 题。</p>
+    <div id="quiz-area"></div>
+  </section>
+
+  <!-- EXAM -->
+  <section id="exam">
+    <p class="lead">选择级别挑战模拟考试，共 20 题・不限时。结束后给出三档合格预测。</p>
+    <div id="exam-area"></div>
+  </section>
+
+  <footer>大声说，用耳朵记。加油！(がんばって／加油)</footer>
+</div>
+
+<script>
+/* ---------- 设置（静音） ---------- */
+let silent=false;
+try{silent=localStorage.getItem('ja-silent')==='1';}catch(e){}
+
+/* ---------- 语音合成（日语 ja-JP） ---------- */
+let jaVoice=null;
+function pickVoice(){
+  const vs=window.speechSynthesis?speechSynthesis.getVoices():[];
+  jaVoice=vs.find(v=>v.lang==='ja-JP')||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ja'))||null;
+  if(window.speechSynthesis && vs.length && !jaVoice){
+    document.getElementById('audio-note').style.display='block';
+  }
+}
+if(window.speechSynthesis){
+  speechSynthesis.onvoiceschanged=pickVoice; pickVoice();
+}
+function speak(text,manual){
+  if(typeof markStudy==='function')markStudy();
+  if(silent&&!manual){return;}
+  if(!window.speechSynthesis){return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ja-JP'; if(jaVoice)u.voice=jaVoice; u.rate=.85; u.pitch=1;
+  speechSynthesis.speak(u);
+}
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+/* ---------- 五十音 数据 ---------- */
+const GOJUON={
+  hira:{
+    sei:[
+      ['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],
+      ['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],
+      ['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so'],
+      ['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to'],
+      ['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no'],
+      ['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho'],
+      ['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo'],
+      ['や','ya'],null,['ゆ','yu'],null,['よ','yo'],
+      ['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro'],
+      ['わ','wa'],null,null,null,['を','wo'],
+      ['ん','n'],null,null,null,null
+    ],
+    daku:[
+      ['が','ga'],['ぎ','gi'],['ぐ','gu'],['げ','ge'],['ご','go'],
+      ['ざ','za'],['じ','ji'],['ず','zu'],['ぜ','ze'],['ぞ','zo'],
+      ['だ','da'],['ぢ','ji'],['づ','zu'],['で','de'],['ど','do'],
+      ['ば','ba'],['び','bi'],['ぶ','bu'],['べ','be'],['ぼ','bo'],
+      ['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ぺ','pe'],['ぽ','po']
+    ]
+  },
+  kata:{
+    sei:[
+      ['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o'],
+      ['カ','ka'],['キ','ki'],['ク','ku'],['ケ','ke'],['コ','ko'],
+      ['サ','sa'],['シ','shi'],['ス','su'],['セ','se'],['ソ','so'],
+      ['タ','ta'],['チ','chi'],['ツ','tsu'],['テ','te'],['ト','to'],
+      ['ナ','na'],['ニ','ni'],['ヌ','nu'],['ネ','ne'],['ノ','no'],
+      ['ハ','ha'],['ヒ','hi'],['フ','fu'],['ヘ','he'],['ホ','ho'],
+      ['マ','ma'],['ミ','mi'],['ム','mu'],['メ','me'],['モ','mo'],
+      ['ヤ','ya'],null,['ユ','yu'],null,['ヨ','yo'],
+      ['ラ','ra'],['リ','ri'],['ル','ru'],['レ','re'],['ロ','ro'],
+      ['ワ','wa'],null,null,null,['ヲ','wo'],
+      ['ン','n'],null,null,null,null
+    ],
+    daku:[
+      ['ガ','ga'],['ギ','gi'],['グ','gu'],['ゲ','ge'],['ゴ','go'],
+      ['ザ','za'],['ジ','ji'],['ズ','zu'],['ゼ','ze'],['ゾ','zo'],
+      ['ダ','da'],['ヂ','ji'],['ヅ','zu'],['デ','de'],['ド','do'],
+      ['バ','ba'],['ビ','bi'],['ブ','bu'],['ベ','be'],['ボ','bo'],
+      ['パ','pa'],['ピ','pi'],['プ','pu'],['ペ','pe'],['ポ','po']
+    ]
+  }
+};
+
+const LEVELS=['入门','初级','中级','上级','超上级'];
+const LEVEL_HINT={
+  '入门':'五十音・基础 ≈ N5之前 — 假名与最基础词汇',
+  '初级':'JLPT N5 — 日常基本会话',
+  '中级':'JLPT N4 — 生活・工作话题',
+  '上级':'JLPT N3 — 较抽象的表达',
+  '超上级':'JLPT N2〜N1 — 书面语・高级表达'
+};
+const data={
+'入门':{vocab:{
+  '数字':[
+    {jp:'一',kana:'いち',cn:'1（一）'},{jp:'二',kana:'に',cn:'2（二）'},{jp:'三',kana:'さん',cn:'3（三）'},
+    {jp:'四',kana:'よん',cn:'4（四）'},{jp:'五',kana:'ご',cn:'5（五）'},{jp:'六',kana:'ろく',cn:'6（六）'},
+    {jp:'七',kana:'なな',cn:'7（七）'},{jp:'八',kana:'はち',cn:'8（八）'},{jp:'九',kana:'きゅう',cn:'9（九）'},{jp:'十',kana:'じゅう',cn:'10（十）'}
+  ],
+  '寒暄':[
+    {jp:'こんにちは',kana:'こんにちは',cn:'你好（白天）'},{jp:'ありがとう',kana:'ありがとう',cn:'谢谢'},
+    {jp:'さようなら',kana:'さようなら',cn:'再见'},{jp:'すみません',kana:'すみません',cn:'对不起／不好意思'},
+    {jp:'おはよう',kana:'おはよう',cn:'早上好'},{jp:'こんばんは',kana:'こんばんは',cn:'晚上好'},
+    {jp:'はい',kana:'はい',cn:'是／好'},{jp:'いいえ',kana:'いいえ',cn:'不是'}
+  ],
+  '人称':[
+    {jp:'私',kana:'わたし',cn:'我'},{jp:'あなた',kana:'あなた',cn:'你'},{jp:'彼',kana:'かれ',cn:'他'},
+    {jp:'彼女',kana:'かのじょ',cn:'她'},{jp:'私たち',kana:'わたしたち',cn:'我们'},{jp:'彼ら',kana:'かれら',cn:'他们'}
+  ],
+  '动词':[
+    {jp:'食べる',kana:'たべる',cn:'吃'},{jp:'飲む',kana:'のむ',cn:'喝'},{jp:'行く',kana:'いく',cn:'去'},
+    {jp:'来る',kana:'くる',cn:'来'},{jp:'見る',kana:'みる',cn:'看'},{jp:'話す',kana:'はなす',cn:'说'},
+    {jp:'する',kana:'する',cn:'做'},{jp:'買う',kana:'かう',cn:'买'}
+  ],
+  '形容词':[
+    {jp:'いい',kana:'いい',cn:'好'},{jp:'大きい',kana:'おおきい',cn:'大'},{jp:'小さい',kana:'ちいさい',cn:'小'},
+    {jp:'多い',kana:'おおい',cn:'多'},{jp:'少ない',kana:'すくない',cn:'少'},{jp:'高い',kana:'たかい',cn:'贵／高'}
+  ],
+  '食物':[
+    {jp:'水',kana:'みず',cn:'水'},{jp:'お茶',kana:'おちゃ',cn:'茶'},{jp:'ご飯',kana:'ごはん',cn:'米饭'},
+    {jp:'麺',kana:'めん',cn:'面'},{jp:'肉',kana:'にく',cn:'肉'},{jp:'魚',kana:'さかな',cn:'鱼'},
+    {jp:'パン',kana:'ぱん',cn:'面包'},{jp:'ビール',kana:'びーる',cn:'啤酒'}
+  ],
+  '颜色':[
+    {jp:'赤',kana:'あか',cn:'红'},{jp:'青',kana:'あお',cn:'蓝／青'},{jp:'白',kana:'しろ',cn:'白'},
+    {jp:'黒',kana:'くろ',cn:'黑'},{jp:'黄色',kana:'きいろ',cn:'黄'},{jp:'緑',kana:'みどり',cn:'绿'}
+  ],
+  '身体':[
+    {jp:'頭',kana:'あたま',cn:'头'},{jp:'目',kana:'め',cn:'眼睛'},{jp:'鼻',kana:'はな',cn:'鼻子'},
+    {jp:'口',kana:'くち',cn:'嘴'},{jp:'手',kana:'て',cn:'手'},{jp:'足',kana:'あし',cn:'脚'},{jp:'耳',kana:'みみ',cn:'耳朵'}
+  ],
+  '自然':[
+    {jp:'空',kana:'そら',cn:'天空'},{jp:'山',kana:'やま',cn:'山'},{jp:'川',kana:'かわ',cn:'河'},
+    {jp:'花',kana:'はな',cn:'花'},{jp:'木',kana:'き',cn:'树'},{jp:'雨',kana:'あめ',cn:'雨'}
+  ],
+  '时间':[
+    {jp:'年',kana:'とし',cn:'年'},{jp:'月',kana:'つき',cn:'月'},{jp:'日',kana:'ひ',cn:'日／天'},
+    {jp:'週',kana:'しゅう',cn:'周'},{jp:'時間',kana:'じかん',cn:'时间／小时'}
+  ],
+  '方位':[
+    {jp:'上',kana:'うえ',cn:'上'},{jp:'下',kana:'した',cn:'下'},{jp:'左',kana:'ひだり',cn:'左'},
+    {jp:'右',kana:'みぎ',cn:'右'},{jp:'前',kana:'まえ',cn:'前'},{jp:'後ろ',kana:'うしろ',cn:'后'},
+    {jp:'中',kana:'なか',cn:'里／中'},{jp:'外',kana:'そと',cn:'外'}
+  ],
+  '动词2':[
+    {jp:'作る',kana:'つくる',cn:'做／制作'},{jp:'いる',kana:'いる',cn:'在（人・动物）'},{jp:'ある',kana:'ある',cn:'有（物）'},
+    {jp:'あげる',kana:'あげる',cn:'给'},{jp:'聞く',kana:'きく',cn:'听／问'},{jp:'書く',kana:'かく',cn:'写'},
+    {jp:'読む',kana:'よむ',cn:'读'},{jp:'歩く',kana:'あるく',cn:'走／步行'}
+  ]
+},phrases:[
+  {jp:'こんにちは！',kana:'こんにちは！',cn:'你好！'},
+  {jp:'お元気ですか？',kana:'おげんきですか？',cn:'你好吗？'},
+  {jp:'元気です。',kana:'げんきです。',cn:'我很好。'},
+  {jp:'ありがとう。',kana:'ありがとう。',cn:'谢谢。'},
+  {jp:'どういたしまして。',kana:'どういたしまして。',cn:'不客气。'},
+  {jp:'すみません。',kana:'すみません。',cn:'对不起。／不好意思。'},
+  {jp:'大丈夫です。',kana:'だいじょうぶです。',cn:'没关系。'},
+  {jp:'田中と申します。',kana:'たなかともうします。',cn:'我叫田中。'},
+  {jp:'お名前は何ですか？',kana:'おなまえはなんですか？',cn:'你叫什么名字？'},
+  {jp:'はじめまして。',kana:'はじめまして。',cn:'初次见面。'},
+  {jp:'これはいくらですか？',kana:'これはいくらですか？',cn:'这个多少钱？'},
+  {jp:'わかりません。',kana:'わかりません。',cn:'我不懂。'},
+  {jp:'もう一度お願いします。',kana:'もういちどおねがいします。',cn:'请再说一遍。'},
+  {jp:'さようなら！',kana:'さようなら！',cn:'再见！'}
+]},
+'初级':{vocab:{
+  '时间':[
+    {jp:'今日',kana:'きょう',cn:'今天'},{jp:'明日',kana:'あした',cn:'明天'},{jp:'昨日',kana:'きのう',cn:'昨天'},
+    {jp:'今',kana:'いま',cn:'现在'},{jp:'朝',kana:'あさ',cn:'早上'},{jp:'夜',kana:'よる',cn:'晚上'},
+    {jp:'午前',kana:'ごぜん',cn:'上午'},{jp:'午後',kana:'ごご',cn:'下午'}
+  ],
+  '家庭':[
+    {jp:'父',kana:'ちち',cn:'父亲'},{jp:'母',kana:'はは',cn:'母亲'},{jp:'兄',kana:'あに',cn:'哥哥'},
+    {jp:'姉',kana:'あね',cn:'姐姐'},{jp:'弟',kana:'おとうと',cn:'弟弟'},{jp:'妹',kana:'いもうと',cn:'妹妹'},
+    {jp:'息子',kana:'むすこ',cn:'儿子'},{jp:'娘',kana:'むすめ',cn:'女儿'},{jp:'友達',kana:'ともだち',cn:'朋友'}
+  ],
+  '动词':[
+    {jp:'勉強する',kana:'べんきょうする',cn:'学习'},{jp:'働く',kana:'はたらく',cn:'工作'},{jp:'好き',kana:'すき',cn:'喜欢'},
+    {jp:'思う',kana:'おもう',cn:'想／认为'},{jp:'知る',kana:'しる',cn:'知道'},{jp:'待つ',kana:'まつ',cn:'等'},
+    {jp:'売る',kana:'うる',cn:'卖'},{jp:'住む',kana:'すむ',cn:'住'},{jp:'開ける',kana:'あける',cn:'打开'}
+  ],
+  '形容词':[
+    {jp:'長い',kana:'ながい',cn:'长'},{jp:'短い',kana:'みじかい',cn:'短'},{jp:'速い',kana:'はやい',cn:'快'},
+    {jp:'遅い',kana:'おそい',cn:'慢'},{jp:'新しい',kana:'あたらしい',cn:'新'},{jp:'忙しい',kana:'いそがしい',cn:'忙'},
+    {jp:'寒い',kana:'さむい',cn:'冷'},{jp:'暑い',kana:'あつい',cn:'热'},{jp:'楽しい',kana:'たのしい',cn:'快乐'}
+  ],
+  '场所':[
+    {jp:'学校',kana:'がっこう',cn:'学校'},{jp:'会社',kana:'かいしゃ',cn:'公司'},{jp:'病院',kana:'びょういん',cn:'医院'},
+    {jp:'駅',kana:'えき',cn:'车站'},{jp:'店',kana:'みせ',cn:'商店'},{jp:'ホテル',kana:'ほてる',cn:'酒店'},
+    {jp:'銀行',kana:'ぎんこう',cn:'银行'},{jp:'空港',kana:'くうこう',cn:'机场'},{jp:'トイレ',kana:'といれ',cn:'洗手间'}
+  ],
+  '交通':[
+    {jp:'電車',kana:'でんしゃ',cn:'电车'},{jp:'バス',kana:'ばす',cn:'公交车'},{jp:'車',kana:'くるま',cn:'车'},
+    {jp:'飛行機',kana:'ひこうき',cn:'飞机'},{jp:'自転車',kana:'じてんしゃ',cn:'自行车'},{jp:'地下鉄',kana:'ちかてつ',cn:'地铁'},
+    {jp:'タクシー',kana:'たくしー',cn:'出租车'},{jp:'切符',kana:'きっぷ',cn:'车票'}
+  ],
+  '物品':[
+    {jp:'本',kana:'ほん',cn:'书'},{jp:'ペン',kana:'ぺん',cn:'笔'},{jp:'携帯',kana:'けいたい',cn:'手机'},
+    {jp:'鞄',kana:'かばん',cn:'包'},{jp:'服',kana:'ふく',cn:'衣服'},{jp:'靴',kana:'くつ',cn:'鞋'},
+    {jp:'時計',kana:'とけい',cn:'表／钟'},{jp:'傘',kana:'かさ',cn:'伞'}
+  ],
+  '副词':[
+    {jp:'とても',kana:'とても',cn:'非常'},{jp:'少し',kana:'すこし',cn:'一点'},{jp:'たくさん',kana:'たくさん',cn:'很多'},
+    {jp:'いつも',kana:'いつも',cn:'总是'},{jp:'時々',kana:'ときどき',cn:'有时'},{jp:'もう',kana:'もう',cn:'已经'},
+    {jp:'まだ',kana:'まだ',cn:'还'},{jp:'すぐ',kana:'すぐ',cn:'马上'}
+  ]
+},phrases:[
+  {jp:'今何時ですか？',kana:'いまなんじですか？',cn:'现在几点？'},
+  {jp:'日本へ行きたいです。',kana:'にほんへいきたいです。',cn:'我想去日本。'},
+  {jp:'今日はいい天気ですね。',kana:'きょうはいいてんきですね。',cn:'今天天气真好。'},
+  {jp:'これをください。',kana:'これをください。',cn:'请给我这个。'},
+  {jp:'メニューを見せてください。',kana:'めにゅーをみせてください。',cn:'请给我看一下菜单。'},
+  {jp:'トイレはどこですか？',kana:'といれはどこですか？',cn:'洗手间在哪里？'},
+  {jp:'いくらですか？',kana:'いくらですか？',cn:'多少钱？'},
+  {jp:'これは私のです。',kana:'これはわたしのです。',cn:'这是我的。'},
+  {jp:'日本語が少し話せます。',kana:'にほんごがすこしはなせます。',cn:'我会说一点日语。'},
+  {jp:'もう一度言ってください。',kana:'もういちどいってください。',cn:'请再说一遍。'},
+  {jp:'助けてください。',kana:'たすけてください。',cn:'请帮帮我。'},
+  {jp:'ゆっくり話してください。',kana:'ゆっくりはなしてください。',cn:'请说慢一点。'}
+]},
+'中级':{vocab:{
+  '动词':[
+    {jp:'教える',kana:'おしえる',cn:'教／告诉'},{jp:'覚える',kana:'おぼえる',cn:'记住'},{jp:'忘れる',kana:'わすれる',cn:'忘记'},
+    {jp:'借りる',kana:'かりる',cn:'借（入）'},{jp:'返す',kana:'かえす',cn:'归还'},{jp:'決める',kana:'きめる',cn:'决定'},
+    {jp:'始める',kana:'はじめる',cn:'开始'},{jp:'終わる',kana:'おわる',cn:'结束'},{jp:'続ける',kana:'つづける',cn:'继续'},{jp:'選ぶ',kana:'えらぶ',cn:'选择'}
+  ],
+  '形容词':[
+    {jp:'便利',kana:'べんり',cn:'方便'},{jp:'不便',kana:'ふべん',cn:'不方便'},{jp:'簡単',kana:'かんたん',cn:'简单'},
+    {jp:'難しい',kana:'むずかしい',cn:'难'},{jp:'大切',kana:'たいせつ',cn:'重要'},{jp:'危ない',kana:'あぶない',cn:'危险'},
+    {jp:'静か',kana:'しずか',cn:'安静'},{jp:'賑やか',kana:'にぎやか',cn:'热闹'},{jp:'親切',kana:'しんせつ',cn:'亲切'}
+  ],
+  '名词':[
+    {jp:'仕事',kana:'しごと',cn:'工作'},{jp:'会議',kana:'かいぎ',cn:'会议'},{jp:'約束',kana:'やくそく',cn:'约定'},
+    {jp:'経験',kana:'けいけん',cn:'经验'},{jp:'趣味',kana:'しゅみ',cn:'爱好'},{jp:'意見',kana:'いけん',cn:'意见'},
+    {jp:'理由',kana:'りゆう',cn:'理由'},{jp:'方法',kana:'ほうほう',cn:'方法'},{jp:'関係',kana:'かんけい',cn:'关系'}
+  ],
+  '副词':[
+    {jp:'例えば',kana:'たとえば',cn:'例如'},{jp:'必ず',kana:'かならず',cn:'一定'},{jp:'多分',kana:'たぶん',cn:'大概'},
+    {jp:'特に',kana:'とくに',cn:'特别'},{jp:'やっと',kana:'やっと',cn:'终于'},{jp:'だんだん',kana:'だんだん',cn:'渐渐'},
+    {jp:'もちろん',kana:'もちろん',cn:'当然'},{jp:'ぜひ',kana:'ぜひ',cn:'务必'}
+  ],
+  '情感':[
+    {jp:'嬉しい',kana:'うれしい',cn:'高兴'},{jp:'悲しい',kana:'かなしい',cn:'悲伤'},{jp:'寂しい',kana:'さびしい',cn:'寂寞'},
+    {jp:'怖い',kana:'こわい',cn:'害怕'},{jp:'恥ずかしい',kana:'はずかしい',cn:'害羞'},{jp:'心配',kana:'しんぱい',cn:'担心'},
+    {jp:'安心',kana:'あんしん',cn:'放心'},{jp:'残念',kana:'ざんねん',cn:'遗憾'}
+  ]
+},phrases:[
+  {jp:'この案はいいと思います。',kana:'このあんはいいとおもいます。',cn:'我觉得这个主意不错。'},
+  {jp:'雨だったので行きませんでした。',kana:'あめだったのでいきませんでした。',cn:'因为下雨所以没去。'},
+  {jp:'手伝ってもらえますか？',kana:'てつだってもらえますか？',cn:'能帮我一下吗？'},
+  {jp:'明日会議があります。',kana:'あしたかいぎがあります。',cn:'明天有会议。'},
+  {jp:'日本の歴史に興味があります。',kana:'にほんのれきしにきょうみがあります。',cn:'我对日本历史感兴趣。'},
+  {jp:'予約をお願いします。',kana:'よやくをおねがいします。',cn:'我想预约。'},
+  {jp:'ちょっと考えさせてください。',kana:'ちょっとかんがえさせてください。',cn:'请让我想一下。'},
+  {jp:'そろそろ行きましょう。',kana:'そろそろいきましょう。',cn:'差不多该走了。'}
+]},
+'上级':{vocab:{
+  '动词':[
+    {jp:'認める',kana:'みとめる',cn:'承认'},{jp:'含む',kana:'ふくむ',cn:'包含'},{jp:'比べる',kana:'くらべる',cn:'比较'},
+    {jp:'増える',kana:'ふえる',cn:'增加'},{jp:'減る',kana:'へる',cn:'减少'},{jp:'守る',kana:'まもる',cn:'保护／遵守'},
+    {jp:'進む',kana:'すすむ',cn:'前进'},{jp:'伝える',kana:'つたえる',cn:'传达'},{jp:'求める',kana:'もとめる',cn:'要求'},{jp:'解決する',kana:'かいけつする',cn:'解决'}
+  ],
+  '名词':[
+    {jp:'環境',kana:'かんきょう',cn:'环境'},{jp:'社会',kana:'しゃかい',cn:'社会'},{jp:'文化',kana:'ぶんか',cn:'文化'},
+    {jp:'教育',kana:'きょういく',cn:'教育'},{jp:'経済',kana:'けいざい',cn:'经济'},{jp:'政治',kana:'せいじ',cn:'政治'},
+    {jp:'技術',kana:'ぎじゅつ',cn:'技术'},{jp:'影響',kana:'えいきょう',cn:'影响'},{jp:'問題',kana:'もんだい',cn:'问题'},{jp:'結果',kana:'けっか',cn:'结果'}
+  ],
+  '形容・副':[
+    {jp:'重要',kana:'じゅうよう',cn:'重要'},{jp:'積極的',kana:'せっきょくてき',cn:'积极'},{jp:'消極的',kana:'しょうきょくてき',cn:'消极'},
+    {jp:'明らか',kana:'あきらか',cn:'明显'},{jp:'複雑',kana:'ふくざつ',cn:'复杂'},{jp:'急に',kana:'きゅうに',cn:'突然'},
+    {jp:'確かに',kana:'たしかに',cn:'的确'},{jp:'一般的',kana:'いっぱんてき',cn:'一般'}
+  ],
+  '表达':[
+    {jp:'立場',kana:'たちば',cn:'立场'},{jp:'考え方',kana:'かんがえかた',cn:'看法／想法'},{jp:'価値',kana:'かち',cn:'价值'},
+    {jp:'目的',kana:'もくてき',cn:'目的'},{jp:'計画',kana:'けいかく',cn:'计划'},{jp:'責任',kana:'せきにん',cn:'责任'}
+  ]
+},phrases:[
+  {jp:'あなたの意見に全く同感です。',kana:'あなたのいけんにまったくどうかんです。',cn:'我完全同意你的看法。'},
+  {jp:'この問題は深く議論する価値があります。',kana:'このもんだいはふかくぎろんするかちがあります。',cn:'这个问题值得深入讨论。'},
+  {jp:'私たちは環境を守るべきです。',kana:'わたしたちはかんきょうをまもるべきです。',cn:'我们应该保护环境。'},
+  {jp:'教育は社会にとって重要です。',kana:'きょういくはしゃかいにとってじゅうようです。',cn:'教育对社会很重要。'},
+  {jp:'彼の態度は非常に積極的です。',kana:'かれのたいどはひじょうにせっきょくてきです。',cn:'他的态度非常积极。'},
+  {jp:'結果より過程が大切だと思います。',kana:'けっかよりかていがたいせつだとおもいます。',cn:'我认为过程比结果更重要。'}
+]},
+'超上级':{vocab:{
+  '高级词汇':[
+    {jp:'概念',kana:'がいねん',cn:'概念'},{jp:'矛盾',kana:'むじゅん',cn:'矛盾'},{jp:'抽象的',kana:'ちゅうしょうてき',cn:'抽象'},
+    {jp:'具体的',kana:'ぐたいてき',cn:'具体'},{jp:'傾向',kana:'けいこう',cn:'倾向'},{jp:'要素',kana:'ようそ',cn:'要素'},
+    {jp:'前提',kana:'ぜんてい',cn:'前提'},{jp:'効率',kana:'こうりつ',cn:'效率'},{jp:'効果',kana:'こうか',cn:'效果'},{jp:'印象',kana:'いんしょう',cn:'印象'}
+  ],
+  '四字熟语':[
+    {jp:'一石二鳥',kana:'いっせきにちょう',cn:'一石二鸟'},{jp:'自業自得',kana:'じごうじとく',cn:'自作自受'},
+    {jp:'臨機応変',kana:'りんきおうへん',cn:'随机应变'},{jp:'十人十色',kana:'じゅうにんといろ',cn:'各有所好'},
+    {jp:'一期一会',kana:'いちごいちえ',cn:'一期一会（一生一次的缘分）'},{jp:'油断大敵',kana:'ゆだんたいてき',cn:'大意失荆州'}
+  ],
+  '惯用句':[
+    {jp:'腹を立てる',kana:'はらをたてる',cn:'生气'},{jp:'手が空く',kana:'てがあく',cn:'有空'},{jp:'気が付く',kana:'きがつく',cn:'注意到'},
+    {jp:'目を通す',kana:'めをとおす',cn:'过目'},{jp:'念を押す',kana:'ねんをおす',cn:'叮嘱'},{jp:'世話になる',kana:'せわになる',cn:'承蒙关照'}
+  ],
+  '书面接续':[
+    {jp:'したがって',kana:'したがって',cn:'因此'},{jp:'ところが',kana:'ところが',cn:'然而'},{jp:'なお',kana:'なお',cn:'另外'},
+    {jp:'ただし',kana:'ただし',cn:'但是'},{jp:'すなわち',kana:'すなわち',cn:'即／也就是说'},{jp:'一方',kana:'いっぽう',cn:'另一方面'}
+  ]
+},phrases:[
+  {jp:'備えあれば憂いなし。',kana:'そなえあればうれいなし。',cn:'有备无患。'},
+  {jp:'この措置は効果的だ。',kana:'このそちはこうかてきだ。',cn:'这个措施行之有效。'},
+  {jp:'順を追って学ぶべきです。',kana:'じゅんをおってまなぶべきです。',cn:'应该循序渐进地学习。'},
+  {jp:'実践は真理を検証する基準である。',kana:'じっせんはしんりをけんしょうするきじゅんである。',cn:'实践是检验真理的标准。'},
+  {jp:'この件は非常に重要だ。',kana:'このけんはひじょうにじゅうようだ。',cn:'这件事非常重要。'},
+  {jp:'彼の努力は評価に値する。',kana:'かれのどりょくはひょうかにあたいする。',cn:'他的努力值得肯定。'}
+]}
+};
+/* ---------- 例句（部分单词） ---------- */
+const EXAMPLES={
+  '食べる':{jp:'毎朝パンを食べる。',kana:'まいあさパンをたべる。',cn:'每天早上吃面包。'},
+  '飲む':{jp:'お茶を飲みます。',kana:'おちゃをのみます。',cn:'喝茶。'},
+  '行く':{jp:'学校へ行く。',kana:'がっこうへいく。',cn:'去学校。'},
+  '見る':{jp:'映画を見る。',kana:'えいがをみる。',cn:'看电影。'},
+  '話す':{jp:'日本語を話す。',kana:'にほんごをはなす。',cn:'说日语。'},
+  '買う':{jp:'本を買う。',kana:'ほんをかう。',cn:'买书。'},
+  '水':{jp:'水をください。',kana:'みずをください。',cn:'请给我水。'},
+  'お茶':{jp:'お茶はいかがですか。',kana:'おちゃはいかがですか。',cn:'要喝茶吗？'},
+  '赤':{jp:'赤い花が好きです。',kana:'あかいはながすきです。',cn:'我喜欢红色的花。'},
+  '手':{jp:'手を洗いましょう。',kana:'てをあらいましょう。',cn:'洗手吧。'},
+  '今日':{jp:'今日は休みです。',kana:'きょうはやすみです。',cn:'今天休息。'},
+  '明日':{jp:'明日また会いましょう。',kana:'あしたまたあいましょう。',cn:'明天再见。'},
+  '友達':{jp:'友達と遊ぶ。',kana:'ともだちとあそぶ。',cn:'和朋友玩。'},
+  '勉強する':{jp:'毎日日本語を勉強する。',kana:'まいにちにほんごをべんきょうする。',cn:'每天学习日语。'},
+  '働く':{jp:'銀行で働く。',kana:'ぎんこうではたらく。',cn:'在银行工作。'},
+  '好き':{jp:'寿司が好きです。',kana:'すしがすきです。',cn:'我喜欢寿司。'},
+  '駅':{jp:'駅はどこですか。',kana:'えきはどこですか。',cn:'车站在哪里？'},
+  '電車':{jp:'電車で行きます。',kana:'でんしゃでいきます。',cn:'坐电车去。'},
+  '忙しい':{jp:'今週は忙しい。',kana:'こんしゅうはいそがしい。',cn:'这周很忙。'},
+  '教える':{jp:'日本語を教える。',kana:'にほんごをおしえる。',cn:'教日语。'},
+  '覚える':{jp:'単語を覚える。',kana:'たんごをおぼえる。',cn:'记单词。'},
+  '便利':{jp:'この店は便利だ。',kana:'このみせはべんりだ。',cn:'这家店很方便。'},
+  '難しい':{jp:'試験は難しかった。',kana:'しけんはむずかしかった。',cn:'考试很难。'},
+  '仕事':{jp:'仕事が忙しい。',kana:'しごとがいそがしい。',cn:'工作很忙。'},
+  '約束':{jp:'約束を守る。',kana:'やくそくをまもる。',cn:'遵守约定。'},
+  '嬉しい':{jp:'会えて嬉しいです。',kana:'あえてうれしいです。',cn:'见到你很高兴。'},
+  '環境':{jp:'環境を守る。',kana:'かんきょうをまもる。',cn:'保护环境。'},
+  '社会':{jp:'社会の問題を考える。',kana:'しゃかいのもんだいをかんがえる。',cn:'思考社会问题。'},
+  '教育':{jp:'教育は大切だ。',kana:'きょういくはたいせつだ。',cn:'教育很重要。'},
+  '重要':{jp:'これは重要な問題だ。',kana:'これはじゅうようなもんだいだ。',cn:'这是重要的问题。'},
+  '解決する':{jp:'問題を解決する。',kana:'もんだいをかいけつする。',cn:'解决问题。'},
+  '概念':{jp:'新しい概念を理解する。',kana:'あたらしいがいねんをりかいする。',cn:'理解新的概念。'},
+  '矛盾':{jp:'話に矛盾がある。',kana:'はなしにむじゅんがある。',cn:'话里有矛盾。'},
+  '一石二鳥':{jp:'これは一石二鳥だ。',kana:'これはいっせきにちょうだ。',cn:'这是一石二鸟。'},
+  '気が付く':{jp:'間違いに気が付いた。',kana:'まちがいにきがついた。',cn:'注意到了错误。'},
+  'したがって':{jp:'雨だ。したがって中止する。',kana:'あめだ。したがってちゅうしする。',cn:'下雨了，因此取消。'}
+};
+
+/* ---------- 场景会话 ---------- */
+const scenes={
+  '机场':[
+    {jp:'チェックインをお願いします。',kana:'ちぇっくいんをおねがいします。',cn:'我要办理登机手续。'},
+    {jp:'パスポートと航空券です。',kana:'ぱすぽーととこうくうけんです。',cn:'这是我的护照和机票。'},
+    {jp:'これを機内に持ち込めますか？',kana:'これをきないにもちこめますか？',cn:'这个可以带上飞机吗？'},
+    {jp:'搭乗ゲートはどこですか？',kana:'とうじょうげーとはどこですか？',cn:'登机口在哪里？'},
+    {jp:'便は遅れていますか？',kana:'びんはおくれていますか？',cn:'航班晚点了吗？'},
+    {jp:'荷物が見つかりません。',kana:'にもつがみつかりません。',cn:'我的行李丢了。'},
+    {jp:'手荷物受取所はどこですか？',kana:'てにもつうけとりじょはどこですか？',cn:'行李提取处在哪里？'}
+  ],
+  '酒店':[
+    {jp:'予約しています。',kana:'よやくしています。',cn:'我预订了房间。'},
+    {jp:'チェックインしたいです。',kana:'ちぇっくいんしたいです。',cn:'我想办理入住。'},
+    {jp:'景色の見える部屋はありますか？',kana:'けしきのみえるへやはありますか？',cn:'有能看风景的房间吗？'},
+    {jp:'チェックアウトは何時ですか？',kana:'ちぇっくあうとはなんじですか？',cn:'几点退房？'},
+    {jp:'お湯が出ません。',kana:'おゆがでません。',cn:'没有热水。'},
+    {jp:'モーニングコールをお願いします。',kana:'もーにんぐこーるをおねがいします。',cn:'请帮我叫醒。'},
+    {jp:'タオルをもう一枚ください。',kana:'たおるをもういちまいください。',cn:'请再给我一条毛巾。'},
+    {jp:'Wi-Fiのパスワードは何ですか？',kana:'わいふぁいのぱすわーどはなんですか？',cn:'wifi密码是多少？'}
+  ],
+  '餐厅':[
+    {jp:'二名です。',kana:'にめいです。',cn:'我们两个人。'},
+    {jp:'メニューをください。',kana:'めにゅーをください。',cn:'请给我菜单。'},
+    {jp:'おすすめは何ですか？',kana:'おすすめはなんですか？',cn:'有什么推荐的？'},
+    {jp:'あまり辛くしないでください。',kana:'あまりからくしないでください。',cn:'不要太辣。'},
+    {jp:'ピーナッツアレルギーがあります。',kana:'ぴーなっつあれるぎーがあります。',cn:'我对花生过敏。'},
+    {jp:'ビールをもう一本ください。',kana:'びーるをもういっぽんください。',cn:'再来一瓶啤酒。'},
+    {jp:'とても美味しいです！',kana:'とてもおいしいです！',cn:'很好吃！'},
+    {jp:'お会計お願いします。',kana:'おかいけいおねがいします。',cn:'买单。'}
+  ],
+  '购物':[
+    {jp:'これはいくらですか？',kana:'これはいくらですか？',cn:'这个多少钱？'},
+    {jp:'少し安くなりますか？',kana:'すこしやすくなりますか？',cn:'能便宜一点吗？'},
+    {jp:'試着できますか？',kana:'しちゃくできますか？',cn:'可以试穿吗？'},
+    {jp:'もっと大きいのはありますか？',kana:'もっとおおきいのはありますか？',cn:'有大一点的吗？'},
+    {jp:'別の色はありますか？',kana:'べつのいろはありますか？',cn:'有别的颜色吗？'},
+    {jp:'見ているだけです。',kana:'みているだけです。',cn:'我就看看。'},
+    {jp:'カードは使えますか？',kana:'かーどはつかえますか？',cn:'可以刷卡吗？'},
+    {jp:'領収書をください。',kana:'りょうしゅうしょをください。',cn:'请给我开发票。'}
+  ],
+  '交通':[
+    {jp:'ここへ行きたいです。',kana:'ここへいきたいです。',cn:'我要去这里。'},
+    {jp:'だいたいいくらですか？',kana:'だいたいいくらですか？',cn:'大概多少钱？'},
+    {jp:'ここで停めてください。',kana:'ここでとめてください。',cn:'请在这里停。'},
+    {jp:'次の駅はどこですか？',kana:'つぎのえきはどこですか？',cn:'下一站是哪里？'},
+    {jp:'空港へは何号線ですか？',kana:'くうこうへはなんごうせんですか？',cn:'去机场坐几号线？'},
+    {jp:'この電車は都心へ行きますか？',kana:'このでんしゃはとしんへいきますか？',cn:'这趟车去市中心吗？'},
+    {jp:'切符はどこで買えますか？',kana:'きっぷはどこでかえますか？',cn:'在哪里买票？'}
+  ],
+  '观光':[
+    {jp:'入場券はいくらですか？',kana:'にゅうじょうけんはいくらですか？',cn:'门票多少钱？'},
+    {jp:'何時に開きますか？',kana:'なんじにあきますか？',cn:'几点开门？'},
+    {jp:'写真を撮ってもいいですか？',kana:'しゃしんをとってもいいですか？',cn:'可以拍照吗？'},
+    {jp:'写真を撮ってもらえますか？',kana:'しゃしんをとってもらえますか？',cn:'能帮我拍张照吗？'},
+    {jp:'トイレはどこですか？',kana:'といれはどこですか？',cn:'洗手间在哪里？'},
+    {jp:'中国語のパンフレットはありますか？',kana:'ちゅうごくごのぱんふれっとはありますか？',cn:'有中文的导览图吗？'},
+    {jp:'近くにおすすめの場所はありますか？',kana:'ちかくにおすすめのばしょはありますか？',cn:'附近有什么好玩的？'}
+  ],
+  '约会':[
+    {jp:'今日は本当にきれいですね。',kana:'きょうはほんとうにきれいですね。',cn:'你今天真漂亮。'},
+    {jp:'一緒に食事しませんか？',kana:'いっしょにしょくじしませんか？',cn:'一起吃个饭吗？'},
+    {jp:'コーヒーをごちそうします。',kana:'こーひーをごちそうします。',cn:'我请你喝咖啡。'},
+    {jp:'どんな映画が好きですか？',kana:'どんなえいががすきですか？',cn:'你喜欢什么样的电影？'},
+    {jp:'あなたと一緒だと楽しいです。',kana:'あなたといっしょだとたのしいです。',cn:'和你在一起很开心。'},
+    {jp:'家まで送ります。',kana:'いえまでおくります。',cn:'我送你回家。'},
+    {jp:'連絡先を交換しませんか？',kana:'れんらくさきをこうかんしませんか？',cn:'可以交换联系方式吗？'},
+    {jp:'また会いたいです。',kana:'またあいたいです。',cn:'还想再见你。'}
+  ],
+  '突发状况':[
+    {jp:'助けて！',kana:'たすけて！',cn:'救命！'},
+    {jp:'道に迷いました。',kana:'みちにまよいました。',cn:'我迷路了。'},
+    {jp:'財布を盗まれました。',kana:'さいふをぬすまれました。',cn:'我的钱包被偷了。'},
+    {jp:'警察を呼んでください。',kana:'けいさつをよんでください。',cn:'请帮我叫警察。'},
+    {jp:'体調が悪いです。',kana:'たいちょうがわるいです。',cn:'我身体不舒服。'},
+    {jp:'救急車を呼んでください。',kana:'きゅうきゅうしゃをよんでください。',cn:'请叫救护车。'},
+    {jp:'近くに病院はありますか？',kana:'ちかくにびょういんはありますか？',cn:'附近有医院吗？'},
+    {jp:'ゆっくり話してください。',kana:'ゆっくりはなしてください。',cn:'请说慢一点。'}
+  ]
+};
+
+/* ---------- 排序用 句子数据 ---------- */
+const builders={
+  '入门':[
+    {t:['私','は','日本人','です'],kana:'わたしはにほんじんです。',cn:'我是日本人。'},
+    {t:['お名前','は','何','ですか'],kana:'おなまえはなんですか？',cn:'你叫什么名字？'},
+    {t:['これ','は','いくら','ですか'],kana:'これはいくらですか？',cn:'这个多少钱？'},
+    {t:['お茶','を','一つ','ください'],kana:'おちゃをひとつください。',cn:'请给我一杯茶。'},
+    {t:['彼','は','私','の','友達','です'],kana:'かれはわたしのともだちです。',cn:'他是我的朋友。'},
+    {t:['私','は','元気','です'],kana:'わたしはげんきです。',cn:'我很好。'}
+  ],
+  '初级':[
+    {t:['今','何時','ですか'],kana:'いまなんじですか？',cn:'现在几点？'},
+    {t:['日本','へ','行きたい','です'],kana:'にほんへいきたいです。',cn:'我想去日本。'},
+    {t:['今日','は','天気','が','いい','です'],kana:'きょうはてんきがいいです。',cn:'今天天气很好。'},
+    {t:['毎日','電車','で','通勤','します'],kana:'まいにちでんしゃでつうきんします。',cn:'我每天坐电车上班。'},
+    {t:['メニュー','を','見せて','ください'],kana:'めにゅーをみせてください。',cn:'请给我看菜单。'},
+    {t:['これ','は','私','の','携帯','です'],kana:'これはわたしのけいたいです。',cn:'这是我的手机。'}
+  ],
+  '中级':[
+    {t:['この','案','は','いい','と','思います'],kana:'このあんはいいとおもいます。',cn:'我觉得这个主意不错。'},
+    {t:['雨','だった','ので','行きません','でした'],kana:'あめだったのでいきませんでした。',cn:'因为下雨所以没去。'},
+    {t:['手伝って','もらえ','ますか'],kana:'てつだってもらえますか？',cn:'能帮我一下吗？'},
+    {t:['明日','会議','が','あります'],kana:'あしたかいぎがあります。',cn:'明天有会议。'},
+    {t:['彼','は','歴史','に','興味','が','あります'],kana:'かれはれきしにきょうみがあります。',cn:'他对历史很感兴趣。'}
+  ],
+  '上级':[
+    {t:['あなた','の','意見','に','賛成','です'],kana:'あなたのいけんにさんせいです。',cn:'我赞成你的意见。'},
+    {t:['この','問題','は','議論','する','価値','が','あります'],kana:'このもんだいはぎろんするかちがあります。',cn:'这个问题值得讨论。'},
+    {t:['私たち','は','環境','を','守る','べきです'],kana:'わたしたちはかんきょうをまもるべきです。',cn:'我们应该保护环境。'},
+    {t:['教育','は','社会','に','とって','重要','です'],kana:'きょういくはしゃかいにとってじゅうようです。',cn:'教育对社会很重要。'},
+    {t:['彼','の','態度','は','積極的','です'],kana:'かれのたいどはせっきょくてきです。',cn:'他的态度很积极。'}
+  ],
+  '超上级':[
+    {t:['この','措置','は','効果的','だ'],kana:'このそちはこうかてきだ。',cn:'这个措施很有效。'},
+    {t:['順序','立てて','学ぶ','べきだ'],kana:'じゅんじょたててまなぶべきだ。',cn:'应该有条理地学习。'},
+    {t:['実践','こそ','真理','の','基準','だ'],kana:'じっせんこそしんりのきじゅんだ。',cn:'实践才是真理的标准。'},
+    {t:['この','件','は','極めて','重要','だ'],kana:'このけんはきわめてじゅうようだ。',cn:'这件事极其重要。'},
+    {t:['彼','の','努力','は','評価','に','値する'],kana:'かれのどりょくはひょうかにあたいする。',cn:'他的努力值得肯定。'}
+  ]
+};
+
+let curLevel='入门';
+try{const _l=localStorage.getItem('ja-level');if(_l&&LEVELS.includes(_l))curLevel=_l;}catch(e){}
+function curVocab(){return data[curLevel].vocab;}
+function curPhrases(){return data[curLevel].phrases;}
+function curBuilders(){return builders[curLevel]||[];}
+/* ---------- 假名 → 罗马音（黑本式） ---------- */
+function romaji(kana){
+  const R={'あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho','ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','ゐ':'i','ゑ':'e','を':'o','ん':'n','ゔ':'vu','ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o'};
+  const YO={'き':'ky','ぎ':'gy','し':'sh','じ':'j','ち':'ch','ぢ':'j','に':'ny','ひ':'hy','び':'by','ぴ':'py','み':'my','り':'ry'};
+  const SV={'ゃ':'a','ゅ':'u','ょ':'o'};
+  const FV={'ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o'};
+  const PUNC={'。':'.','、':',','！':'!','？':'?','・':' '};
+  const toHira=c=>{const n=c.codePointAt(0);return (n>=0x30A1&&n<=0x30F6)?String.fromCodePoint(n-0x60):c;};
+  const a=[...kana].map(toHira);
+  let out='',sok=false;
+  for(let i=0;i<a.length;i++){
+    const ch=a[i];
+    if(ch==='ー'){const m=out.match(/[aiueo]$/);if(m)out+=m[0];continue;}
+    if(ch==='っ'){sok=true;continue;}
+    if(PUNC[ch]!==undefined){out+=PUNC[ch];continue;}
+    let syl;
+    const nx=a[i+1];
+    if(nx&&SV[nx]&&YO[ch]){syl=YO[ch]+SV[nx];i++;}
+    else if(nx&&FV[nx]&&(ch==='ふ'||ch==='ゔ')){syl=(ch==='ゔ'?'v':'f')+FV[nx];i++;}
+    else if(R[ch]!==undefined){syl=R[ch];}
+    else{syl=ch;}
+    if(sok&&/^[a-z]/.test(syl)){syl=(syl.slice(0,2)==='ch'?'t':syl[0])+syl;}
+    sok=false;
+    out+=syl;
+  }
+  return out;
+}
+
+/* ---------- 标签切换 ---------- */
+function go(sec){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('show',s.id===sec));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.sec===sec));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(sec==='quiz')renderQuizMenu();
+  if(sec==='exam')renderExamMenu();
+  if(sec==='vocab'){buildCats();renderCards();}
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.sec)));
+
+/* ---------- 级别切换 ---------- */
+function setLevel(lv){
+  if(!LEVELS.includes(lv))return;
+  curLevel=lv;
+  try{localStorage.setItem('ja-level',lv);}catch(e){}
+  curCat=Object.keys(curVocab())[0];
+  refreshWords();
+  document.querySelectorAll('.lv').forEach(b=>b.classList.toggle('active',b.dataset.lv===lv));
+  const h=document.getElementById('lv-hint');if(h)h.textContent=LEVEL_HINT[lv];
+  buildCats();renderCards();renderPhrases();
+  if(document.getElementById('quiz').classList.contains('show'))renderQuizMenu();
+}
+document.querySelectorAll('.lv').forEach(b=>b.addEventListener('click',()=>setLevel(b.dataset.lv)));
+(function(){
+  document.querySelectorAll('.lv').forEach(b=>b.classList.toggle('active',b.dataset.lv===curLevel));
+  const h=document.getElementById('lv-hint');if(h)h.textContent=LEVEL_HINT[curLevel];
+})();
+
+/* ---------- 五十音 ---------- */
+let kanaKind='hira';
+const kanaArea=document.getElementById('kana-area');
+function renderKana(){
+  const set=GOJUON[kanaKind];
+  const cell=([k,r])=>k?`<button class="kana-cell" data-k="${k}"><span class="kc">${k}</span><span class="kr">${r}</span></button>`:'<span class="kana-cell blank"></span>';
+  let html='<div class="kana-sub">清音</div><div class="kana-grid">';
+  html+=set.sei.map(c=>cell(c||[null,null])).join('');
+  html+='</div><div class="kana-sub">浊音・半浊音</div><div class="kana-grid">';
+  html+=set.daku.map(c=>cell(c||[null,null])).join('');
+  html+='</div>';
+  kanaArea.innerHTML=html;
+  kanaArea.querySelectorAll('.kana-cell[data-k]').forEach(b=>b.onclick=()=>speak(b.dataset.k,true));
+}
+document.querySelectorAll('#kana-switch button').forEach(b=>b.onclick=()=>{
+  kanaKind=b.dataset.k;
+  document.querySelectorAll('#kana-switch button').forEach(x=>x.classList.toggle('active',x===b));
+  renderKana();
+});
+renderKana();
+
+/* ---------- 难词（收藏） ---------- */
+const FAV_KEY='ja-favs',FAV_CAT='★ 难词';
+let favs=[];
+try{favs=JSON.parse(localStorage.getItem(FAV_KEY)||'[]');}catch(e){favs=[];}
+function saveFavs(){try{localStorage.setItem(FAV_KEY,JSON.stringify(favs));}catch(e){}}
+function isFav(jp){return favs.includes(jp);}
+function toggleFav(jp){favs=isFav(jp)?favs.filter(x=>x!==jp):favs.concat(jp);saveFavs();}
+function addFav(jp){if(!isFav(jp)){favs.push(jp);saveFavs();}}
+const wordByJp={};
+LEVELS.forEach(lv=>Object.values(data[lv].vocab).forEach(a=>a.forEach(w=>{if(EXAMPLES[w.jp])w.ex=EXAMPLES[w.jp];wordByJp[w.jp]=w;})));
+function favWords(){return favs.map(jp=>wordByJp[jp]).filter(Boolean);}
+
+/* ---------- 学习记录・进度 ---------- */
+const PROG_KEY='ja-progress';
+let prog={lastDate:'',streak:0,best:0,days:0,learned:{},quizPlayed:0,quizBest:0,examPlayed:0,examBest:0,examBestLevel:''};
+try{const p=JSON.parse(localStorage.getItem(PROG_KEY));if(p)prog=Object.assign(prog,p);}catch(e){}
+function saveProg(){try{localStorage.setItem(PROG_KEY,JSON.stringify(prog));}catch(e){}}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dayDiff(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
+(function(){if(prog.lastDate){const d=dayDiff(prog.lastDate,todayStr());if(d>1){prog.streak=0;saveProg();}}})();
+function markStudy(){
+  const t=todayStr();
+  if(prog.lastDate===t){return;}
+  if(prog.lastDate){const diff=dayDiff(prog.lastDate,t);prog.streak=diff===1?prog.streak+1:1;}
+  else{prog.streak=1;}
+  prog.lastDate=t;prog.days++;
+  if(prog.streak>prog.best)prog.best=prog.streak;
+  saveProg();renderProgress();
+}
+function learnWord(jp){if(jp&&wordByJp[jp]&&!prog.learned[jp]){prog.learned[jp]=true;saveProg();renderProgress();}}
+function recordQuiz(score){prog.quizPlayed++;if(score>prog.quizBest)prog.quizBest=score;saveProg();renderProgress();}
+function recordExam(pct,lv){prog.examPlayed++;if(pct>prog.examBest){prog.examBest=pct;prog.examBestLevel=lv;}saveProg();renderProgress();}
+const BADGES=[
+  {ico:'🌱',name:'第一步',test:p=>p.days>=1},
+  {ico:'🔥',name:'连续3天',test:p=>p.best>=3},
+  {ico:'⚡',name:'连续7天',test:p=>p.best>=7},
+  {ico:'👑',name:'连续30天',test:p=>p.best>=30},
+  {ico:'📖',name:'单词10',test:p=>Object.keys(p.learned).length>=10},
+  {ico:'📚',name:'单词50',test:p=>Object.keys(p.learned).length>=50},
+  {ico:'🎓',name:'单词100',test:p=>Object.keys(p.learned).length>=100},
+  {ico:'💯',name:'测验满分',test:p=>p.quizBest>=10}
+];
+function renderProgress(){
+  const total=Object.keys(wordByJp).length;
+  const learned=Object.keys(prog.learned).filter(jp=>wordByJp[jp]).length;
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  set('sk-num',prog.streak);set('sk-best',prog.best);
+  const today=document.getElementById('sk-today');
+  if(today)today.textContent=prog.lastDate===todayStr()?'今天已学习！✓':'今天还没学';
+  set('st-learned',learned);set('st-total',total);
+  const bar=document.getElementById('st-bar');if(bar)bar.style.width=(total?Math.round(learned/total*100):0)+'%';
+  set('st-qbest',prog.quizBest);set('st-qcount',prog.quizPlayed);set('st-days',prog.days);
+  set('st-ebest',prog.examBest>0?prog.examBest+'%':'—');
+  set('st-elv',prog.examBest>0?prog.examBestLevel+'（应试'+prog.examPlayed+'次）':'尚未应试');
+  const row=document.getElementById('badge-row');
+  if(row){row.innerHTML='';BADGES.forEach(b=>{const on=b.test(prog);const el=document.createElement('div');el.className='badge'+(on?' on':'');el.innerHTML=`<span class="b-ico">${b.ico}</span>${b.name}`;row.appendChild(el);});}
+}
+
+/* ---------- 单词 ---------- */
+const catWrap=document.getElementById('cats');
+const cardWrap=document.getElementById('cards');
+let curCat=Object.keys(curVocab())[0];
+function buildCats(){
+  catWrap.innerHTML='';
+  [FAV_CAT,...Object.keys(curVocab())].forEach(c=>{
+    const b=document.createElement('button');
+    b.className='cat'+(c===curCat?' active':'');
+    b.textContent=c===FAV_CAT?`${FAV_CAT} (${favWords().length})`:c;
+    b.onclick=()=>{curCat=c;buildCats();renderCards();};
+    catWrap.appendChild(b);
+  });
+}
+function renderCards(){
+  cardWrap.innerHTML='';
+  const list=curCat===FAV_CAT?favWords():curVocab()[curCat];
+  if(curCat===FAV_CAT&&list.length===0){
+    cardWrap.innerHTML='<div class="empty">还没有难词。<br>点击卡片上的☆，或在测验中答错的单词会自动登记到这里。</div>';
+    return;
+  }
+  list.forEach(w=>{
+    const f=document.createElement('div');f.className='flip';
+    f.innerHTML=`
+      <div class="flip-in">
+        <div class="face front">
+          <button class="fav${isFav(w.jp)?' on':''}" aria-label="登记为难词">${isFav(w.jp)?'★':'☆'}</button>
+          <div class="ch">${w.jp}</div><div class="pin">${w.kana}</div><div class="roma">${romaji(w.kana)}</div><div class="hint">TAP</div></div>
+        <div class="face back"><div class="jp">${w.cn}</div><div class="pin2">${w.kana}</div><div class="roma">${romaji(w.kana)}</div>
+          ${w.ex?`<div class="ex"><div class="ex-ch">${w.ex.jp}</div><div class="ex-pin">${w.ex.kana}</div><div class="ex-jp">${w.ex.cn}</div></div>`:''}
+          <button class="spk" aria-label="发音">${SPK}</button></div>
+      </div>`;
+    f.addEventListener('click',e=>{ if(e.target.closest('.spk')||e.target.closest('.fav')||e.target.closest('.ex-ch'))return; f.classList.toggle('flipped'); if(f.classList.contains('flipped')){markStudy();learnWord(w.jp);} });
+    f.querySelector('.spk').onclick=e=>{e.stopPropagation();speak(w.jp,true);};
+    if(w.ex){const exch=f.querySelector('.ex-ch');if(exch)exch.onclick=e=>{e.stopPropagation();speak(w.ex.jp,true);};}
+    f.querySelector('.fav').onclick=e=>{
+      e.stopPropagation();toggleFav(w.jp);buildCats();
+      if(curCat===FAV_CAT){renderCards();return;}
+      const btn=f.querySelector('.fav'),on=isFav(w.jp);
+      btn.classList.toggle('on',on);btn.textContent=on?'★':'☆';
+    };
+    cardWrap.appendChild(f);
+  });
+}
+buildCats();
+renderCards();
+
+/* ---------- 短语 ---------- */
+const pl=document.getElementById('phrase-list');
+function renderPhrases(){
+  pl.innerHTML='';
+  curPhrases().forEach(p=>{
+    const d=document.createElement('div');d.className='ph';
+    d.innerHTML=`
+      <div class="ph-body">
+        <div class="ph-ch">${p.jp}</div>
+        <div class="ph-pin">${p.kana}</div>
+        <div class="ph-jp">${p.cn}</div>
+      </div>
+      <button class="spk" aria-label="发音">${SPK}</button>`;
+    d.querySelector('.spk').onclick=()=>speak(p.jp,true);
+    pl.appendChild(d);
+  });
+}
+renderPhrases();
+
+/* ---------- 场景会话 ---------- */
+const sceneCatWrap=document.getElementById('scene-cats');
+const sceneList=document.getElementById('scene-list');
+let curScene=Object.keys(scenes)[0];
+function buildSceneCats(){
+  sceneCatWrap.innerHTML='';
+  Object.keys(scenes).forEach(c=>{
+    const b=document.createElement('button');
+    b.className='cat'+(c===curScene?' active':'');
+    b.textContent=c;
+    b.onclick=()=>{curScene=c;buildSceneCats();renderScenes();};
+    sceneCatWrap.appendChild(b);
+  });
+}
+function renderScenes(){
+  sceneList.innerHTML='';
+  scenes[curScene].forEach(p=>{
+    const d=document.createElement('div');d.className='ph';
+    d.innerHTML=`
+      <div class="ph-body">
+        <div class="ph-ch">${p.jp}</div>
+        <div class="ph-pin">${p.kana}</div>
+        <div class="ph-jp">${p.cn}</div>
+      </div>
+      <button class="spk" aria-label="发音">${SPK}</button>`;
+    d.querySelector('.spk').onclick=()=>speak(p.jp,true);
+    sceneList.appendChild(d);
+  });
+}
+buildSceneCats();
+renderScenes();
+renderProgress();
+
+/* ---------- 静音切换 ---------- */
+const silentToggle=document.getElementById('silent-toggle');
+function renderSilent(){silentToggle.classList.toggle('on',silent);silentToggle.setAttribute('aria-checked',silent?'true':'false');}
+silentToggle.onclick=()=>{
+  silent=!silent;
+  try{localStorage.setItem('ja-silent',silent?'1':'0');}catch(e){}
+  if(silent&&window.speechSynthesis)speechSynthesis.cancel();
+  renderSilent();
+  if(document.getElementById('quiz').classList.contains('show'))renderQuizMenu();
+};
+renderSilent();
+
+/* ---------- 测验 ---------- */
+let allWords=[];
+function refreshWords(){allWords=[];Object.values(curVocab()).forEach(a=>a.forEach(w=>allWords.push(w)));}
+refreshWords();
+let qSet=[],qIdx=0,qScore=0;
+let qArea='quiz-area',examMode=false,examLevel='';
+const EXAM_N=20;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const QTYPES=['jp2cn','cn2jp','jp2kana','listen'];
+function distractors(field,correctVal,n){
+  const out=[],seen={};seen[correctVal]=1;
+  for(const x of shuffle(allWords)){if(out.length>=n)break;if(seen[x[field]])continue;seen[x[field]]=1;out.push(x);}
+  return out;
+}
+let quizMode='mix';
+const QMODES=[
+  {id:'mix',ico:'🎲',ttl:'随机混合',sub:'全部题型混合（10题）'},
+  {id:'jp2cn',ico:'🈁',ttl:'日文 → 中文意思',sub:'看日语，选中文意思'},
+  {id:'cn2jp',ico:'🀄',ttl:'中文 → 日文',sub:'看中文，选日语'},
+  {id:'jp2kana',ico:'🗣️',ttl:'日文 → 读音',sub:'选择假名读法'},
+  {id:'listen',ico:'🔊',ttl:'听力',sub:'听发音，选意思'},
+  {id:'order',ico:'🔀',ttl:'排序',sub:'把词语排成正确顺序'}
+];
+function renderQuizMenu(){
+  refreshWords();
+  const hasOrder=curBuilders().length>0;
+  const btns=QMODES.map(o=>{
+    let disabled=false,note=o.sub;
+    if(o.id==='listen'&&silent){disabled=true;note='静音模式下不可用';}
+    if(o.id==='order'&&!hasOrder){disabled=true;note='该级别暂无例句';}
+    return `<button class="qmode" ${disabled?'disabled':''} onclick="startQuiz('${o.id}')">
+      <span class="qm-ico">${o.ico}</span>
+      <span class="qm-txt"><span class="qm-ttl">${o.ttl}</span><span class="qm-sub">${note}</span></span></button>`;
+  }).join('');
+  document.getElementById('quiz-area').innerHTML=`<div class="qmenu">${btns}</div>`;
+}
+function startQuiz(mode){
+  refreshWords();
+  if(mode)quizMode=mode;
+  const m=quizMode;
+  const items=[];
+  if(m==='order'){
+    const bld=shuffle(curBuilders());
+    if(!bld.length)return renderQuizMenu();
+    while(items.length<10)for(const b of bld){if(items.length>=10)break;items.push({type:'order',b});}
+  }else if(m==='mix'){
+    const types=silent?QTYPES.filter(t=>t!=='listen'):QTYPES;
+    const bld=shuffle(curBuilders());
+    const nOrder=Math.min(bld.length,3);
+    for(let i=0;i<nOrder;i++)items.push({type:'order',b:bld[i]});
+    shuffle(allWords).slice(0,10-nOrder).forEach(w=>items.push({type:types[Math.floor(Math.random()*types.length)],w}));
+  }else{
+    let type=m;
+    if(type==='listen'&&silent)type='jp2cn';
+    shuffle(allWords).slice(0,10).forEach(w=>items.push({type,w}));
+  }
+  qSet=shuffle(items);qIdx=0;qScore=0;renderQ();
+}
+function renderQ(){
+  const area=document.getElementById(qArea);
+  if(qIdx>=qSet.length){
+    if(examMode)return renderExamResult(area);
+    recordQuiz(qScore);
+    let msg='再接再厉！';
+    if(qScore>=9)msg='完美！太棒了！';
+    else if(qScore>=7)msg='不错！继续保持。';
+    else if(qScore>=4)msg='还可以，复习一下会更好。';
+    area.innerHTML=`<div class="quiz-box result">
+      <div class="score">${qScore}<span style="font-size:24px;color:var(--ink-soft)">/10</span></div>
+      <div class="msg">${msg}</div>
+      <button class="q-next show" onclick="startQuiz()">再来一次</button>
+      <button class="q-next show" style="background:var(--card);color:var(--ink);border:1px solid var(--line);margin-left:8px" onclick="renderQuizMenu()">选择题型</button></div>`;
+    return;
+  }
+  if(qSet[qIdx].type==='order'){return renderOrder(area,qSet[qIdx].b);}
+  const {w,type}=qSet[qIdx];
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  let field,prompt,mainHtml,optCn=false,autoplay=false;
+  if(type==='cn2jp'){
+    field='jp';prompt='这个意思对应哪个词？';optCn=true;
+    mainHtml=`<div class="q-main q-jp">${esc(w.cn)}</div>`;
+  }else if(type==='jp2kana'){
+    field='kana';prompt='这个词怎么读？';
+    mainHtml=`<div class="q-main cn">${esc(w.jp)}</div>`;
+  }else if(type==='listen'){
+    field='cn';prompt='听发音，选择意思';autoplay=true;
+    mainHtml=`<div class="q-listen"><button class="q-play" id="qplay" aria-label="播放">${SPK}<span>再听一次</span></button></div>`;
+  }else{
+    field='cn';prompt='这个词是什么意思？';
+    mainHtml=`<div class="q-main cn">${esc(w.jp)}</div>
+      <div class="ph-pin" style="text-align:center">${esc(w.kana)}
+        <button class="spk" style="vertical-align:middle;width:30px;height:30px;margin-left:6px" aria-label="发音">${SPK}</button></div>`;
+  }
+  const opts=shuffle([w,...distractors(field,w[field],3)]);
+  area.innerHTML=`<div class="quiz-box">
+    <div class="bar"><i style="width:${qIdx/qSet.length*100}%"></i></div>
+    <div class="q-meta"><span>第 ${qIdx+1} 题 / ${qSet.length}</span><span>答对 ${qScore}</span></div>
+    <div class="q-prompt">${prompt}</div>
+    ${mainHtml}
+    <div class="q-opts${optCn?' cn':''}"></div>
+    <button class="q-next" id="qnext">下一题 →</button>
+  </div>`;
+  const spk=area.querySelector('.spk');if(spk)spk.onclick=()=>speak(w.jp,true);
+  const play=area.querySelector('#qplay');if(play)play.onclick=()=>speak(w.jp,true);
+  if(autoplay)speak(w.jp,true);
+  const ow=area.querySelector('.q-opts');
+  opts.forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=o[field];
+    b.onclick=()=>{
+      const all=ow.querySelectorAll('.opt');all.forEach(x=>x.disabled=true);
+      markStudy();learnWord(w.jp);
+      if(o[field]===w[field]){b.classList.add('correct');qScore++;}
+      else{b.classList.add('wrong');addFav(w.jp);all.forEach(x=>{if(x.textContent===w[field])x.classList.add('correct');});}
+      speak(w.jp);
+      area.querySelector('#qnext').classList.add('show');
+      area.querySelector('.q-meta').children[1].textContent='答对 '+qScore;
+    };
+    ow.appendChild(b);
+  });
+  area.querySelector('#qnext').onclick=()=>{qIdx++;renderQ();};
+}
+function renderOrder(area,b){
+  const correct=b.t.join('');
+  const bank=shuffle(b.t.map((txt,i)=>({txt,id:i})));
+  const picked=[];
+  let done=false;
+  area.innerHTML=`<div class="quiz-box">
+    <div class="bar"><i style="width:${qIdx/qSet.length*100}%"></i></div>
+    <div class="q-meta"><span>第 ${qIdx+1} 题 / ${qSet.length}</span><span>答对 ${qScore}</span></div>
+    <div class="q-prompt">把词语排成正确的顺序</div>
+    <div class="q-main q-jp" style="font-size:17px">${b.cn}</div>
+    <div class="q-target cn" id="qtarget"></div>
+    <div class="q-bank cn" id="qbank"></div>
+    <div class="q-actions"><button class="q-check" id="qcheck" disabled>确认</button></div>
+    <div class="q-answer" id="qans"></div>
+    <button class="q-next" id="qnext">下一题 →</button>
+  </div>`;
+  const target=area.querySelector('#qtarget');
+  const bankEl=area.querySelector('#qbank');
+  const check=area.querySelector('#qcheck');
+  function draw(){
+    target.innerHTML='';bankEl.innerHTML='';
+    picked.forEach((tk,i)=>{
+      const sp=document.createElement('button');sp.className='tok';sp.textContent=tk.txt;
+      sp.onclick=()=>{if(done)return;bank.push(tk);picked.splice(i,1);draw();};
+      target.appendChild(sp);
+    });
+    bank.forEach((tk,i)=>{
+      const sp=document.createElement('button');sp.className='tok';sp.textContent=tk.txt;
+      sp.onclick=()=>{if(done)return;picked.push(tk);bank.splice(i,1);draw();};
+      bankEl.appendChild(sp);
+    });
+    check.disabled=picked.length!==b.t.length;
+  }
+  draw();
+  check.onclick=()=>{
+    if(done)return;done=true;
+    markStudy();
+    const ans=picked.map(t=>t.txt).join('');
+    const ok=ans===correct;
+    target.classList.add(ok?'ok':'ng');
+    if(ok)qScore++;
+    const ansDiv=area.querySelector('#qans');
+    ansDiv.innerHTML=`${ok?'<b class="ok-t">正确！</b>':'<b class="ng-t">差一点！</b>'} 正确顺序：<span class="cn">${correct}</span><br><span class="ph-pin">${b.kana}　${b.cn}</span>`;
+    ansDiv.classList.add('show');
+    speak(correct);
+    check.disabled=true;
+    area.querySelector('.q-meta').children[1].textContent='答对 '+qScore;
+    area.querySelector('#qnext').classList.add('show');
+  };
+  area.querySelector('#qnext').onclick=()=>{qIdx++;renderQ();};
+}
+
+/* ---------- 模拟考试 ---------- */
+function levelWords(lv){const out=[];Object.values(data[lv].vocab).forEach(a=>a.forEach(w=>out.push(w)));return out;}
+function levelBuilders(lv){return builders[lv]||[];}
+function renderExamMenu(){
+  const btns=LEVELS.map(lv=>`<button class="qmode" onclick="startExam('${lv}')">
+      <span class="qm-ico">📝</span>
+      <span class="qm-txt"><span class="qm-ttl">${lv}</span><span class="qm-sub">${LEVEL_HINT[lv]}</span></span></button>`).join('');
+  const best=prog.examBest>0?`<div class="exam-best">历史最高：<b>${prog.examBest}%</b>（${prog.examBestLevel}）</div>`:'';
+  document.getElementById('exam-area').innerHTML=`<div class="qmenu">${btns}</div>${best}`;
+}
+function startExam(lv){
+  if(!LEVELS.includes(lv))return;
+  examLevel=lv;examMode=true;qArea='exam-area';
+  allWords=levelWords(lv);
+  const words=shuffle(allWords);
+  const bld=shuffle(levelBuilders(lv));
+  const types=silent?QTYPES.filter(t=>t!=='listen'):QTYPES;
+  const items=[];
+  const nOrder=Math.min(bld.length,4);
+  for(let i=0;i<nOrder;i++)items.push({type:'order',b:bld[i]});
+  let wi=0;
+  while(items.length<EXAM_N){const w=words[wi%words.length];wi++;items.push({type:types[Math.floor(Math.random()*types.length)],w});}
+  qSet=shuffle(items).slice(0,EXAM_N);qIdx=0;qScore=0;
+  window.scrollTo({top:0,behavior:'smooth'});renderQ();
+}
+function renderExamResult(area){
+  const pct=Math.round(qScore/qSet.length*100);
+  recordExam(pct,examLevel);
+  let tier,cls,note;
+  if(pct>=80){tier='合格圈';cls='pass';note='保持这个状态，正式考试也没问题！';}
+  else if(pct>=60){tier='差一点点';cls='near';note='离合格只差一点，复习一下错题吧。';}
+  else{tier='需复习';cls='fail';note='打好基础的好机会，复习单词和短语吧。';}
+  const grade=LEVEL_HINT[examLevel].split(' — ')[0];
+  const lv=examLevel,sc=qScore,tot=qSet.length;
+  examMode=false;qArea='quiz-area';
+  area.innerHTML=`<div class="quiz-box result exam-result">
+    <div class="exam-grade">${lv}　${grade}</div>
+    <div class="score">${sc}<span style="font-size:24px;color:var(--ink-soft)">/${tot}</span></div>
+    <div class="exam-pct">正确率 ${pct}%</div>
+    <div class="exam-judge ${cls}">${tier}</div>
+    <div class="msg">${note}</div>
+    <button class="q-next show" onclick="renderExamMenu()">选择级别</button>
+    <button class="q-next show" style="background:var(--card);color:var(--ink);border:1px solid var(--line);margin-left:8px" onclick="startExam('${lv}')">再考一次</button>
+  </div>`;
+}
+</script>
+</body>
+</html>
